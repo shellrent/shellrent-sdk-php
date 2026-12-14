@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **incoming_authcode** | **string** | Authcode given for the incoming transfer of the domain; null without the &#x60;domains:secrets&#x60; scope |
 **outgoing_authcode** | **string** | Authcode to transfer the domain to another registrar; null without the &#x60;domains:secrets&#x60; scope |
 **registry_nameservers** | **string** | Nameservers of the domain at the registry, as a text in the format of the registry (usually hostnames separated by commas) |
-**registry_expiry** | **\DateTime** | Expiry of the domain at the registry |
+**registry_expiry** | **\DateTime** | Expiry of the domain at the registry; null when the registry does not report it. It is not the date by which the domain must be renewed: that is &#x60;date_expiry&#x60; of the domain, the expiry of the service, which can differ from this one |
 **registry_created** | **\DateTime** | Registration of the domain at the registry |
 **registry_updated** | **\DateTime** | Last update of the domain at the registry |
 **registry_deletion** | **\DateTime** | Deletion of the domain at the registry, when the registry reports one |

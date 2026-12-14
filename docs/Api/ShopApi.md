@@ -12,6 +12,7 @@ All URIs are relative to https://api.shellrent.com, except if the operation defi
 | [**buyCpanelLicense()**](ShopApi.md#buyCpanelLicense) | **POST** /api/v3/shop/cpanel-license | Buy cPanel license |
 | [**buyDedicatedServer()**](ShopApi.md#buyDedicatedServer) | **POST** /api/v3/shop/dedicated-server | Buy Dedicated Server |
 | [**buyDomain()**](ShopApi.md#buyDomain) | **POST** /api/v3/shop/domain | Buy Domain |
+| [**buyHosting()**](ShopApi.md#buyHosting) | **POST** /api/v3/shop/hosting | Buy Hosting |
 | [**buyMicrosoft365Subscription()**](ShopApi.md#buyMicrosoft365Subscription) | **POST** /api/v3/shop/microsoft-365 | Buy Microsoft 365 subscription |
 | [**buyObjectStorage()**](ShopApi.md#buyObjectStorage) | **POST** /api/v3/shop/object-storage | Buy Object Storage |
 | [**buyPec()**](ShopApi.md#buyPec) | **POST** /api/v3/shop/pec | Buy PEC |
@@ -24,6 +25,7 @@ All URIs are relative to https://api.shellrent.com, except if the operation defi
 | [**canCancelOrder()**](ShopApi.md#canCancelOrder) | **GET** /api/v3/orders/{order_id}/can-cancel | Can cancel order |
 | [**canPayOrder()**](ShopApi.md#canPayOrder) | **GET** /api/v3/orders/{order_id}/can-pay | Can pay Order |
 | [**cancelOrder()**](ShopApi.md#cancelOrder) | **DELETE** /api/v3/orders/{order_id} | Cancel order |
+| [**checkHostingDomainAvailability()**](ShopApi.md#checkHostingDomainAvailability) | **GET** /api/v3/shop/hosting/domain-availability | Check a domain for a hosting |
 | [**checkMicrosoft365DomainAvailability()**](ShopApi.md#checkMicrosoft365DomainAvailability) | **GET** /api/v3/shop/microsoft-365/domain-availability | Check Microsoft 365 domain availability |
 | [**getOrder()**](ShopApi.md#getOrder) | **GET** /api/v3/orders/{order_id} | Get an order |
 | [**getOrderRow()**](ShopApi.md#getOrderRow) | **GET** /api/v3/orders/{order_id}/rows/{row_id} | Get an order row |
@@ -33,6 +35,7 @@ All URIs are relative to https://api.shellrent.com, except if the operation defi
 | [**listCloudVpsProducts()**](ShopApi.md#listCloudVpsProducts) | **GET** /api/v3/shop/cloud-vps | Cloud VPS products |
 | [**listCpanelLicenseProducts()**](ShopApi.md#listCpanelLicenseProducts) | **GET** /api/v3/shop/cpanel-license | cPanel licenses products |
 | [**listDedicatedServerProducts()**](ShopApi.md#listDedicatedServerProducts) | **GET** /api/v3/shop/dedicated-server | Dedicated Servers products |
+| [**listHostingProducts()**](ShopApi.md#listHostingProducts) | **GET** /api/v3/shop/hosting | Hosting products |
 | [**listMicrosoft365Products()**](ShopApi.md#listMicrosoft365Products) | **GET** /api/v3/shop/microsoft-365/services | Microsoft 365 subscriptions |
 | [**listOrderRows()**](ShopApi.md#listOrderRows) | **GET** /api/v3/orders/{order_id}/rows | List all Order rows |
 | [**listOrders()**](ShopApi.md#listOrders) | **GET** /api/v3/orders | List all Orders |
@@ -387,6 +390,66 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **buy_service_domain_request** | [**\Shellrent\Sdk\Model\BuyServiceDomainRequest**](../Model/BuyServiceDomainRequest.md)|  | |
+
+### Return type
+
+[**\Shellrent\Sdk\Model\OrderListResponse**](../Model/OrderListResponse.md)
+
+### Authorization
+
+[oauth2](../../README.md#oauth2)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `buyHosting()`
+
+```php
+buyHosting($buy_service_hosting_request): \Shellrent\Sdk\Model\OrderListResponse
+```
+
+Buy Hosting
+
+Buy a hosting on a domain, with the domain (registration, transfer or restore) or its DNS management if requested. The choices are checked as in `GET /api/v3/shop/hosting/domain-availability` before the order: a choice that is not possible is 409, with its code in `meta.reason` (`HostingDomainRejectionReason`). The registry is queried again, and a premium domain is ordered at the prices of the check. The contacts of `data` go only on the purchase of the domain. One order is created for each service bought  Not available to sub-accounts: the response is 403 (error 1601).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure OAuth2 access token for authorization: oauth2
+$config = Shellrent\Sdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Shellrent\Sdk\Api\ShopApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$buy_service_hosting_request = new \Shellrent\Sdk\Model\BuyServiceHostingRequest(); // \Shellrent\Sdk\Model\BuyServiceHostingRequest
+
+try {
+    $result = $apiInstance->buyHosting($buy_service_hosting_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ShopApi->buyHosting: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **buy_service_hosting_request** | [**\Shellrent\Sdk\Model\BuyServiceHostingRequest**](../Model/BuyServiceHostingRequest.md)|  | |
 
 ### Return type
 
@@ -1128,6 +1191,66 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `checkHostingDomainAvailability()`
+
+```php
+checkHostingDomainAvailability($domain_name): \Shellrent\Sdk\Model\HostingDomainAvailabilityResponse
+```
+
+Check a domain for a hosting
+
+Check what can be bought with a hosting on a domain: the domain (registration, transfer or restore), its DNS management and the hosting services, each with the reason when it cannot. `POST /api/v3/shop/hosting` makes the same checks. The registry is queried as in `GET /api/v3/domains/availability`, with the same rate limits and the same counter  Not available to sub-accounts: the response is 403 (error 1601).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure OAuth2 access token for authorization: oauth2
+$config = Shellrent\Sdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Shellrent\Sdk\Api\ShopApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$domain_name = example.com; // string | Domain complete name (with TLD extension), for example \"example.com\"; Unicode names are accepted. The TLD must be one we sell (400 otherwise)
+
+try {
+    $result = $apiInstance->checkHostingDomainAvailability($domain_name);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ShopApi->checkHostingDomainAvailability: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **domain_name** | **string**| Domain complete name (with TLD extension), for example \&quot;example.com\&quot;; Unicode names are accepted. The TLD must be one we sell (400 otherwise) | |
+
+### Return type
+
+[**\Shellrent\Sdk\Model\HostingDomainAvailabilityResponse**](../Model/HostingDomainAvailabilityResponse.md)
+
+### Authorization
+
+[oauth2](../../README.md#oauth2)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `checkMicrosoft365DomainAvailability()`
 
 ```php
@@ -1666,6 +1789,68 @@ try {
 ### Return type
 
 [**\Shellrent\Sdk\Model\ServiceServerPaginatedListResponse**](../Model/ServiceServerPaginatedListResponse.md)
+
+### Authorization
+
+[oauth2](../../README.md#oauth2)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listHostingProducts()`
+
+```php
+listHostingProducts($page, $per_page): \Shellrent\Sdk\Model\ServicePaginatedListResponse
+```
+
+Hosting products
+
+Get a list of all hosting products that can be ordered, mail-only plans included. A hosting is bought on a domain: check first which services can be bought on it with `GET /api/v3/shop/hosting/domain-availability`  Not available to sub-accounts: the response is 403 (error 1601).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure OAuth2 access token for authorization: oauth2
+$config = Shellrent\Sdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Shellrent\Sdk\Api\ShopApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$page = 1; // int | Page number, starting from 1. A page beyond the last one returns an empty `data` list (with the requested `page` in `meta`).
+$per_page = 20; // int | Number of items per page. Values outside the allowed range are rejected with a validation error.
+
+try {
+    $result = $apiInstance->listHostingProducts($page, $per_page);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ShopApi->listHostingProducts: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **page** | **int**| Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). | [optional] [default to 1] |
+| **per_page** | **int**| Number of items per page. Values outside the allowed range are rejected with a validation error. | [optional] [default to 20] |
+
+### Return type
+
+[**\Shellrent\Sdk\Model\ServicePaginatedListResponse**](../Model/ServicePaginatedListResponse.md)
 
 ### Authorization
 

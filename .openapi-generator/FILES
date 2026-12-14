@@ -38,6 +38,9 @@ docs/Model/BuyServiceDedicatedServerRequestData.md
 docs/Model/BuyServiceDomainRequest.md
 docs/Model/BuyServiceDomainRequestConfiguration.md
 docs/Model/BuyServiceDomainRequestData.md
+docs/Model/BuyServiceHostingRequest.md
+docs/Model/BuyServiceHostingRequestConfiguration.md
+docs/Model/BuyServiceHostingRequestData.md
 docs/Model/BuyServiceMicrosoft365Request.md
 docs/Model/BuyServiceMicrosoft365RequestData.md
 docs/Model/BuyServiceObjectStorageRequest.md
@@ -143,8 +146,14 @@ docs/Model/HostingCronjobResponse.md
 docs/Model/HostingDatabase.md
 docs/Model/HostingDatabaseListResponse.md
 docs/Model/HostingDatabaseResponse.md
+docs/Model/HostingDnsChoice.md
 docs/Model/HostingDnsRecord.md
 docs/Model/HostingDnsRecordListResponse.md
+docs/Model/HostingDomainAvailability.md
+docs/Model/HostingDomainAvailabilityResponse.md
+docs/Model/HostingDomainChoice.md
+docs/Model/HostingDomainRejectionReason.md
+docs/Model/HostingDomainStatus.md
 docs/Model/HostingEmailAlias.md
 docs/Model/HostingEmailAliasCreateRequest.md
 docs/Model/HostingEmailAliasListResponse.md
@@ -179,6 +188,7 @@ docs/Model/HostingPhpVersion.md
 docs/Model/HostingPhpVersionListResponse.md
 docs/Model/HostingPhpVersionUpdateRequest.md
 docs/Model/HostingResponse.md
+docs/Model/HostingServiceChoice.md
 docs/Model/HostingSslCertificate.md
 docs/Model/HostingSslCertificateCanInstall.md
 docs/Model/HostingSslCertificateCanInstallReason.md
@@ -478,6 +488,9 @@ src/Model/BuyServiceDedicatedServerRequestData.php
 src/Model/BuyServiceDomainRequest.php
 src/Model/BuyServiceDomainRequestConfiguration.php
 src/Model/BuyServiceDomainRequestData.php
+src/Model/BuyServiceHostingRequest.php
+src/Model/BuyServiceHostingRequestConfiguration.php
+src/Model/BuyServiceHostingRequestData.php
 src/Model/BuyServiceMicrosoft365Request.php
 src/Model/BuyServiceMicrosoft365RequestData.php
 src/Model/BuyServiceObjectStorageRequest.php
@@ -583,8 +596,14 @@ src/Model/HostingCronjobResponse.php
 src/Model/HostingDatabase.php
 src/Model/HostingDatabaseListResponse.php
 src/Model/HostingDatabaseResponse.php
+src/Model/HostingDnsChoice.php
 src/Model/HostingDnsRecord.php
 src/Model/HostingDnsRecordListResponse.php
+src/Model/HostingDomainAvailability.php
+src/Model/HostingDomainAvailabilityResponse.php
+src/Model/HostingDomainChoice.php
+src/Model/HostingDomainRejectionReason.php
+src/Model/HostingDomainStatus.php
 src/Model/HostingEmailAlias.php
 src/Model/HostingEmailAliasCreateRequest.php
 src/Model/HostingEmailAliasListResponse.php
@@ -619,6 +638,7 @@ src/Model/HostingPhpVersion.php
 src/Model/HostingPhpVersionListResponse.php
 src/Model/HostingPhpVersionUpdateRequest.php
 src/Model/HostingResponse.php
+src/Model/HostingServiceChoice.php
 src/Model/HostingSslCertificate.php
 src/Model/HostingSslCertificateCanInstall.php
 src/Model/HostingSslCertificateCanInstallReason.php

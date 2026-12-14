@@ -18599,6 +18599,9 @@ class HostingApi
      *
      * List all hostings
      *
+     * @param  string|null $domain_name Only the hostings whose name (&#x60;full_name&#x60;) or domain (&#x60;domain_full_name&#x60;) contains this text, also partially and case-insensitively, like &#x60;domain_name&#x60; of &#x60;GET /api/v3/domains&#x60;. A text with non-ASCII characters is converted to punycode before the search, so an IDN name can be written in Unicode (&#x60;città.it&#x60;) or in punycode (&#x60;xn--citt-3na.it&#x60;); a part of an IDN label with non-ASCII characters, like &#x60;ittà&#x60; for &#x60;città.it&#x60;, is not found (optional)
+     * @param  string|null $service_code Only the hostings of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a hosting service. A subdomain is listed when its main hosting is of the service (optional)
+     * @param  bool|null $include_subdomains Whether the list also includes the subdomains of the hostings, each with its &#x60;parent_hosting_id&#x60;; &#x60;domain_name&#x60; and &#x60;service_code&#x60; apply to them too (optional, default to false)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listHostings'] to see the possible values for this operation
@@ -18607,9 +18610,9 @@ class HostingApi
      * @throws \InvalidArgumentException
      * @return \Shellrent\Sdk\Model\HostingPaginatedListResponse|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError
      */
-    public function listHostings($page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
+    public function listHostings($domain_name = null, $service_code = null, $include_subdomains = false, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
     {
-        list($response) = $this->listHostingsWithHttpInfo($page, $per_page, $contentType);
+        list($response) = $this->listHostingsWithHttpInfo($domain_name, $service_code, $include_subdomains, $page, $per_page, $contentType);
         return $response;
     }
 
@@ -18618,6 +18621,9 @@ class HostingApi
      *
      * List all hostings
      *
+     * @param  string|null $domain_name Only the hostings whose name (&#x60;full_name&#x60;) or domain (&#x60;domain_full_name&#x60;) contains this text, also partially and case-insensitively, like &#x60;domain_name&#x60; of &#x60;GET /api/v3/domains&#x60;. A text with non-ASCII characters is converted to punycode before the search, so an IDN name can be written in Unicode (&#x60;città.it&#x60;) or in punycode (&#x60;xn--citt-3na.it&#x60;); a part of an IDN label with non-ASCII characters, like &#x60;ittà&#x60; for &#x60;città.it&#x60;, is not found (optional)
+     * @param  string|null $service_code Only the hostings of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a hosting service. A subdomain is listed when its main hosting is of the service (optional)
+     * @param  bool|null $include_subdomains Whether the list also includes the subdomains of the hostings, each with its &#x60;parent_hosting_id&#x60;; &#x60;domain_name&#x60; and &#x60;service_code&#x60; apply to them too (optional, default to false)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listHostings'] to see the possible values for this operation
@@ -18626,9 +18632,9 @@ class HostingApi
      * @throws \InvalidArgumentException
      * @return array of \Shellrent\Sdk\Model\HostingPaginatedListResponse|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listHostingsWithHttpInfo($page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
+    public function listHostingsWithHttpInfo($domain_name = null, $service_code = null, $include_subdomains = false, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
     {
-        $request = $this->listHostingsRequest($page, $per_page, $contentType);
+        $request = $this->listHostingsRequest($domain_name, $service_code, $include_subdomains, $page, $per_page, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18788,6 +18794,9 @@ class HostingApi
      *
      * List all hostings
      *
+     * @param  string|null $domain_name Only the hostings whose name (&#x60;full_name&#x60;) or domain (&#x60;domain_full_name&#x60;) contains this text, also partially and case-insensitively, like &#x60;domain_name&#x60; of &#x60;GET /api/v3/domains&#x60;. A text with non-ASCII characters is converted to punycode before the search, so an IDN name can be written in Unicode (&#x60;città.it&#x60;) or in punycode (&#x60;xn--citt-3na.it&#x60;); a part of an IDN label with non-ASCII characters, like &#x60;ittà&#x60; for &#x60;città.it&#x60;, is not found (optional)
+     * @param  string|null $service_code Only the hostings of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a hosting service. A subdomain is listed when its main hosting is of the service (optional)
+     * @param  bool|null $include_subdomains Whether the list also includes the subdomains of the hostings, each with its &#x60;parent_hosting_id&#x60;; &#x60;domain_name&#x60; and &#x60;service_code&#x60; apply to them too (optional, default to false)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listHostings'] to see the possible values for this operation
@@ -18795,9 +18804,9 @@ class HostingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listHostingsAsync($page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
+    public function listHostingsAsync($domain_name = null, $service_code = null, $include_subdomains = false, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
     {
-        return $this->listHostingsAsyncWithHttpInfo($page, $per_page, $contentType)
+        return $this->listHostingsAsyncWithHttpInfo($domain_name, $service_code, $include_subdomains, $page, $per_page, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18810,6 +18819,9 @@ class HostingApi
      *
      * List all hostings
      *
+     * @param  string|null $domain_name Only the hostings whose name (&#x60;full_name&#x60;) or domain (&#x60;domain_full_name&#x60;) contains this text, also partially and case-insensitively, like &#x60;domain_name&#x60; of &#x60;GET /api/v3/domains&#x60;. A text with non-ASCII characters is converted to punycode before the search, so an IDN name can be written in Unicode (&#x60;città.it&#x60;) or in punycode (&#x60;xn--citt-3na.it&#x60;); a part of an IDN label with non-ASCII characters, like &#x60;ittà&#x60; for &#x60;città.it&#x60;, is not found (optional)
+     * @param  string|null $service_code Only the hostings of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a hosting service. A subdomain is listed when its main hosting is of the service (optional)
+     * @param  bool|null $include_subdomains Whether the list also includes the subdomains of the hostings, each with its &#x60;parent_hosting_id&#x60;; &#x60;domain_name&#x60; and &#x60;service_code&#x60; apply to them too (optional, default to false)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listHostings'] to see the possible values for this operation
@@ -18817,10 +18829,10 @@ class HostingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listHostingsAsyncWithHttpInfo($page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
+    public function listHostingsAsyncWithHttpInfo($domain_name = null, $service_code = null, $include_subdomains = false, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
     {
         $returnType = '\Shellrent\Sdk\Model\HostingPaginatedListResponse';
-        $request = $this->listHostingsRequest($page, $per_page, $contentType);
+        $request = $this->listHostingsRequest($domain_name, $service_code, $include_subdomains, $page, $per_page, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18861,6 +18873,9 @@ class HostingApi
     /**
      * Create request for operation 'listHostings'
      *
+     * @param  string|null $domain_name Only the hostings whose name (&#x60;full_name&#x60;) or domain (&#x60;domain_full_name&#x60;) contains this text, also partially and case-insensitively, like &#x60;domain_name&#x60; of &#x60;GET /api/v3/domains&#x60;. A text with non-ASCII characters is converted to punycode before the search, so an IDN name can be written in Unicode (&#x60;città.it&#x60;) or in punycode (&#x60;xn--citt-3na.it&#x60;); a part of an IDN label with non-ASCII characters, like &#x60;ittà&#x60; for &#x60;città.it&#x60;, is not found (optional)
+     * @param  string|null $service_code Only the hostings of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a hosting service. A subdomain is listed when its main hosting is of the service (optional)
+     * @param  bool|null $include_subdomains Whether the list also includes the subdomains of the hostings, each with its &#x60;parent_hosting_id&#x60;; &#x60;domain_name&#x60; and &#x60;service_code&#x60; apply to them too (optional, default to false)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listHostings'] to see the possible values for this operation
@@ -18868,8 +18883,11 @@ class HostingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listHostingsRequest($page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
+    public function listHostingsRequest($domain_name = null, $service_code = null, $include_subdomains = false, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listHostings'][0])
     {
+
+
+
 
         if ($page !== null && $page > 1000000) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling HostingApi.listHostings, must be smaller than or equal to 1000000.');
@@ -18893,6 +18911,33 @@ class HostingApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $domain_name,
+            'domain_name', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $service_code,
+            'service_code', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include_subdomains,
+            'include_subdomains', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $page,

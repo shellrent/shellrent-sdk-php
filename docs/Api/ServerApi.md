@@ -1881,12 +1881,12 @@ try {
 ## `listServers()`
 
 ```php
-listServers($page, $per_page): \Shellrent\Sdk\Model\ServerPaginatedListResponse
+listServers($hostname, $service_code, $page, $per_page): \Shellrent\Sdk\Model\ServerPaginatedListResponse
 ```
 
 List servers
 
-Get list of servers
+Get list of servers. The filters find a server by its hostname or by its service
 
 ### Example
 
@@ -1905,11 +1905,13 @@ $apiInstance = new Shellrent\Sdk\Api\ServerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$hostname = 'hostname_example'; // string | Only the servers whose hostname contains this text, also partially and case-insensitively
+$service_code = 'service_code_example'; // string | Only the servers of the service with this code, as `service_code` of `GET /api/v3/purchases`; 404 if the service does not exist, an empty list if it is not a server service
 $page = 1; // int | Page number, starting from 1. A page beyond the last one returns an empty `data` list (with the requested `page` in `meta`).
 $per_page = 20; // int | Number of items per page. Values outside the allowed range are rejected with a validation error.
 
 try {
-    $result = $apiInstance->listServers($page, $per_page);
+    $result = $apiInstance->listServers($hostname, $service_code, $page, $per_page);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ServerApi->listServers: ', $e->getMessage(), PHP_EOL;
@@ -1920,6 +1922,8 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **hostname** | **string**| Only the servers whose hostname contains this text, also partially and case-insensitively | [optional] |
+| **service_code** | **string**| Only the servers of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a server service | [optional] |
 | **page** | **int**| Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). | [optional] [default to 1] |
 | **per_page** | **int**| Number of items per page. Values outside the allowed range are rejected with a validation error. | [optional] [default to 20] |
 

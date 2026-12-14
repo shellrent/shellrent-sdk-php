@@ -11459,6 +11459,8 @@ class ServerApi
      *
      * List servers
      *
+     * @param  string|null $hostname Only the servers whose hostname contains this text, also partially and case-insensitively (optional)
+     * @param  string|null $service_code Only the servers of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a server service (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listServers'] to see the possible values for this operation
@@ -11467,9 +11469,9 @@ class ServerApi
      * @throws \InvalidArgumentException
      * @return \Shellrent\Sdk\Model\ServerPaginatedListResponse|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError
      */
-    public function listServers($page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
+    public function listServers($hostname = null, $service_code = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
     {
-        list($response) = $this->listServersWithHttpInfo($page, $per_page, $contentType);
+        list($response) = $this->listServersWithHttpInfo($hostname, $service_code, $page, $per_page, $contentType);
         return $response;
     }
 
@@ -11478,6 +11480,8 @@ class ServerApi
      *
      * List servers
      *
+     * @param  string|null $hostname Only the servers whose hostname contains this text, also partially and case-insensitively (optional)
+     * @param  string|null $service_code Only the servers of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a server service (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listServers'] to see the possible values for this operation
@@ -11486,9 +11490,9 @@ class ServerApi
      * @throws \InvalidArgumentException
      * @return array of \Shellrent\Sdk\Model\ServerPaginatedListResponse|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listServersWithHttpInfo($page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
+    public function listServersWithHttpInfo($hostname = null, $service_code = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
     {
-        $request = $this->listServersRequest($page, $per_page, $contentType);
+        $request = $this->listServersRequest($hostname, $service_code, $page, $per_page, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11648,6 +11652,8 @@ class ServerApi
      *
      * List servers
      *
+     * @param  string|null $hostname Only the servers whose hostname contains this text, also partially and case-insensitively (optional)
+     * @param  string|null $service_code Only the servers of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a server service (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listServers'] to see the possible values for this operation
@@ -11655,9 +11661,9 @@ class ServerApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listServersAsync($page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
+    public function listServersAsync($hostname = null, $service_code = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
     {
-        return $this->listServersAsyncWithHttpInfo($page, $per_page, $contentType)
+        return $this->listServersAsyncWithHttpInfo($hostname, $service_code, $page, $per_page, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11670,6 +11676,8 @@ class ServerApi
      *
      * List servers
      *
+     * @param  string|null $hostname Only the servers whose hostname contains this text, also partially and case-insensitively (optional)
+     * @param  string|null $service_code Only the servers of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a server service (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listServers'] to see the possible values for this operation
@@ -11677,10 +11685,10 @@ class ServerApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listServersAsyncWithHttpInfo($page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
+    public function listServersAsyncWithHttpInfo($hostname = null, $service_code = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
     {
         $returnType = '\Shellrent\Sdk\Model\ServerPaginatedListResponse';
-        $request = $this->listServersRequest($page, $per_page, $contentType);
+        $request = $this->listServersRequest($hostname, $service_code, $page, $per_page, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11721,6 +11729,8 @@ class ServerApi
     /**
      * Create request for operation 'listServers'
      *
+     * @param  string|null $hostname Only the servers whose hostname contains this text, also partially and case-insensitively (optional)
+     * @param  string|null $service_code Only the servers of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a server service (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listServers'] to see the possible values for this operation
@@ -11728,8 +11738,10 @@ class ServerApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listServersRequest($page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
+    public function listServersRequest($hostname = null, $service_code = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listServers'][0])
     {
+
+
 
         if ($page !== null && $page > 1000000) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling ServerApi.listServers, must be smaller than or equal to 1000000.');
@@ -11753,6 +11765,24 @@ class ServerApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hostname,
+            'hostname', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $service_code,
+            'service_code', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $page,

@@ -2226,7 +2226,7 @@ installHostingSslCertificate($hosting_id, $hosting_ssl_certificate_install_reque
 
 Install SSL certificate on hosting
 
-Installs a purchased SSL certificate on the hosting, or issues and installs a Let's Encrypt certificate, with the rules of the control panel. With DNS that are not on our nameservers, Let's Encrypt requires the CNAME record that delegates its DNS validation: `GET /api/v3/hostings/{hosting_id}/ssl-certificates/can-install` tells whether the installation can start, and which record to create. 409 when a certificate is already installed on the destination, the CNAME record is missing, the limit of Let's Encrypt installations is reached, the hosting is not active yet or an operation is running; 403 when the mail server of the hosting does not accept certificates
+Installs a purchased SSL certificate on the hosting, or issues and installs a Let's Encrypt certificate, with the rules of the control panel. With DNS that are not on our nameservers, Let's Encrypt requires the CNAME record that delegates its DNS validation: `GET /api/v3/hostings/{hosting_id}/ssl-certificates/can-install` tells whether the installation can start, and which record to create. 409 when a certificate is already installed on the destination, the CNAME record is missing, the limit of Let's Encrypt installations is reached, the hosting is not active yet or an operation is running; 403 when the mail server of the hosting does not accept certificates, or when the SSL certificates of the hosting are managed from its control panel (cPanel hostings)
 
 ### Example
 
@@ -2728,7 +2728,7 @@ listHostingDnsRecords($hosting_id): \Shellrent\Sdk\Model\HostingDnsRecordListRes
 
 Get hosting DNS records
 
-Lists the default DNS records of the hosting: those of its web server and of its mail server, which point the domain to the hosting. They are not read from the DNS zone of the domain; a subdomain returns those of its main hosting
+Lists the DNS records that the hosting expects, the same of the DNS page of the hosting in the control panel: those of the website (`group` `web`: web and database servers, with the dedicated IP of the hosting in the `A` records when it has one) and those of the email (`group` `mail`: mail, MX and SMTP servers, plus the TXT record of the active DKIM key). They are not the records published in the DNS zone of the domain: compare them with `GET /api/v3/domains/{domain_id}/dns/records` when the DNS of the domain is ours, otherwise with a public DNS query. A subdomain returns those of its main hosting
 
 ### Example
 
@@ -3147,12 +3147,12 @@ try {
 ## `listHostings()`
 
 ```php
-listHostings($page, $per_page): \Shellrent\Sdk\Model\HostingPaginatedListResponse
+listHostings($domain_name, $service_code, $include_subdomains, $page, $per_page): \Shellrent\Sdk\Model\HostingPaginatedListResponse
 ```
 
 List all hostings
 
-Lists the active main hostings of the account, one for each hosting purchase; their subdomains are not included
+Lists the active main hostings of the account, one for each hosting purchase; their subdomains are included only with `include_subdomains`. The filters find a hosting by its name or by its service
 
 ### Example
 
@@ -3171,11 +3171,14 @@ $apiInstance = new Shellrent\Sdk\Api\HostingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$domain_name = 'domain_name_example'; // string | Only the hostings whose name (`full_name`) or domain (`domain_full_name`) contains this text, also partially and case-insensitively, like `domain_name` of `GET /api/v3/domains`. A text with non-ASCII characters is converted to punycode before the search, so an IDN name can be written in Unicode (`città.it`) or in punycode (`xn--citt-3na.it`); a part of an IDN label with non-ASCII characters, like `ittà` for `città.it`, is not found
+$service_code = 'service_code_example'; // string | Only the hostings of the service with this code, as `service_code` of `GET /api/v3/purchases`; 404 if the service does not exist, an empty list if it is not a hosting service. A subdomain is listed when its main hosting is of the service
+$include_subdomains = false; // bool | Whether the list also includes the subdomains of the hostings, each with its `parent_hosting_id`; `domain_name` and `service_code` apply to them too
 $page = 1; // int | Page number, starting from 1. A page beyond the last one returns an empty `data` list (with the requested `page` in `meta`).
 $per_page = 20; // int | Number of items per page. Values outside the allowed range are rejected with a validation error.
 
 try {
-    $result = $apiInstance->listHostings($page, $per_page);
+    $result = $apiInstance->listHostings($domain_name, $service_code, $include_subdomains, $page, $per_page);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling HostingApi->listHostings: ', $e->getMessage(), PHP_EOL;
@@ -3186,6 +3189,9 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **domain_name** | **string**| Only the hostings whose name (&#x60;full_name&#x60;) or domain (&#x60;domain_full_name&#x60;) contains this text, also partially and case-insensitively, like &#x60;domain_name&#x60; of &#x60;GET /api/v3/domains&#x60;. A text with non-ASCII characters is converted to punycode before the search, so an IDN name can be written in Unicode (&#x60;città.it&#x60;) or in punycode (&#x60;xn--citt-3na.it&#x60;); a part of an IDN label with non-ASCII characters, like &#x60;ittà&#x60; for &#x60;città.it&#x60;, is not found | [optional] |
+| **service_code** | **string**| Only the hostings of the service with this code, as &#x60;service_code&#x60; of &#x60;GET /api/v3/purchases&#x60;; 404 if the service does not exist, an empty list if it is not a hosting service. A subdomain is listed when its main hosting is of the service | [optional] |
+| **include_subdomains** | **bool**| Whether the list also includes the subdomains of the hostings, each with its &#x60;parent_hosting_id&#x60;; &#x60;domain_name&#x60; and &#x60;service_code&#x60; apply to them too | [optional] [default to false] |
 | **page** | **int**| Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). | [optional] [default to 1] |
 | **per_page** | **int**| Number of items per page. Values outside the allowed range are rejected with a validation error. | [optional] [default to 20] |
 

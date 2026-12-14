@@ -7,6 +7,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-14
+
+Regenerated from the Shellrent API specification with the purchase of hostings, the expiries of the domains and
+the new filters of the lists of domains, hostings and servers. Breaking changes for the code that passes `$page`
+or `$per_page` by position to `listDomains()`, `listHostings()` or `listServers()`: see below.
+
+### Added
+
+- `ShopApi::listHostingProducts()` (`GET /api/v3/shop/hosting`): the hosting products that can be ordered,
+  mail-only plans included.
+- `ShopApi::checkHostingDomainAvailability()` (`GET /api/v3/shop/hosting/domain-availability`): what can be
+  bought with a hosting on a domain (the domain, its DNS management, the hosting services), each with the reason
+  when it cannot.
+- `ShopApi::buyHosting()` (`POST /api/v3/shop/hosting`): buys a hosting on a domain, with the domain or its DNS
+  management if requested. A choice that is not possible responds 409 with its code in `meta.reason`.
+- Models `BuyServiceHostingRequest` (with `BuyServiceHostingRequestConfiguration` and
+  `BuyServiceHostingRequestData`), `HostingDomainAvailability`, `HostingDomainAvailabilityResponse`,
+  `HostingDomainChoice`, `HostingDnsChoice`, `HostingServiceChoice` and the enums `HostingDomainStatus` and
+  `HostingDomainRejectionReason`.
+- `ApiErrorMeta::$reason` (`getReason()`): the code of the reason of a conflict (409, error 1400), for the
+  operations that document their codes.
+- `Domain::$purchase_id` and `Domain::$date_expiry`, also in `DomainDetail`: the purchase of the domain and the
+  expiry of its service, the date by which it must be renewed (null until the purchase is activated). It can
+  differ from `DomainData::$registry_expiry`, the expiry at the registry.
+- `HostingDnsRecord::$group` (`web` or `mail`) and `HostingDnsRecord::$source` (`server` or `dkim`):
+  `listHostingDnsRecords()` also returns the dedicated IP of the hosting in the `A` records and the TXT record of
+  the active DKIM key.
+- `NOT_SUPPORTED` in `HostingSslCertificateCanInstallReason`: the SSL certificates of the hosting are managed
+  from its control panel (cPanel hostings), and `installHostingSslCertificate()` responds 403.
+
+### Changed
+
+- New optional filters, before `$page` and `$per_page`:
+  - `DomainsApi::listDomains()`: `$expire_date_from`, `$expire_date_to` (expiry of the service) and
+    `$registry_expiry_from`, `$registry_expiry_to` (expiry at the registry), after `$tld_extension`;
+  - `HostingApi::listHostings()`: `$domain_name`, `$service_code` and `$include_subdomains` (the list also
+    includes the subdomains of the hostings);
+  - `ServerApi::listServers()`: `$hostname` and `$service_code`.
+
+  A call that passes `$page` or `$per_page` by position must pass them by name (`page: 2`) or add the new
+  arguments.
+- `HostingDnsRecord::$dns_record_id` is nullable: null for the DKIM record.
+- `ObjectStorageS3Key::$sub_account_id` is nullable: null when the sub-account has not been created at the
+  storage yet. It is the id shown in the control panel.
+- The responses document the `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers,
+  readable with the `...WithHttpInfo()` methods.
+- Updated descriptions, among them the text searched by `search` of `listPurchases()`, the units of
+  `InvoiceRow::$unit_description` (`seat`, `TB`) and the Object Storage traffic of the day.
+
 ## [1.1.0] - 2026-10-30
 
 Regenerated from the Shellrent API specification with the new SSL checks of the hosting and the discounted
@@ -98,7 +147,8 @@ Breaking changes for the code that uses the operations and the models renamed or
 - Requires `guzzlehttp/guzzle` 7.15.2 and `guzzlehttp/psr7` 2.13 or later: earlier versions have published
   security advisories.
 
-[Unreleased]: https://github.com/shellrent/shellrent-sdk-php/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/shellrent/shellrent-sdk-php/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/shellrent/shellrent-sdk-php/releases/tag/v2.0.0
 [1.1.0]: https://github.com/shellrent/shellrent-sdk-php/releases/tag/v1.1.0
 [1.0.0]: https://github.com/shellrent/shellrent-sdk-php/releases/tag/v1.0.0
 [0.1.0]: https://github.com/shellrent/shellrent-sdk-php/releases/tag/v0.1.0

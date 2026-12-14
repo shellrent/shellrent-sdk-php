@@ -35,7 +35,7 @@ use \Shellrent\Sdk\ObjectSerializer;
  * ApiErrorMeta Class Doc Comment
  *
  * @category Class
- * @description Null, except in validation errors (HTTP 400 with error 1000), where it contains &#x60;errors&#x60;
+ * @description Null, except in validation errors (HTTP 400 with error 1000), where it contains &#x60;errors&#x60;, and in the conflicts that have a coded reason (HTTP 409 with error 1400), where it contains &#x60;reason&#x60;
  * @package  Shellrent\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,7 +58,8 @@ class ApiErrorMeta implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'errors' => 'array<string,string[]>'
+        'errors' => 'array<string,string[]>',
+        'reason' => 'string'
     ];
 
     /**
@@ -69,7 +70,8 @@ class ApiErrorMeta implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'errors' => null
+        'errors' => null,
+        'reason' => null
     ];
 
     /**
@@ -78,7 +80,8 @@ class ApiErrorMeta implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'errors' => false
+        'errors' => false,
+        'reason' => false
     ];
 
     /**
@@ -167,7 +170,8 @@ class ApiErrorMeta implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'errors' => 'errors'
+        'errors' => 'errors',
+        'reason' => 'reason'
     ];
 
     /**
@@ -176,7 +180,8 @@ class ApiErrorMeta implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'errors' => 'setErrors'
+        'errors' => 'setErrors',
+        'reason' => 'setReason'
     ];
 
     /**
@@ -185,7 +190,8 @@ class ApiErrorMeta implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'errors' => 'getErrors'
+        'errors' => 'getErrors',
+        'reason' => 'getReason'
     ];
 
     /**
@@ -246,6 +252,7 @@ class ApiErrorMeta implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('errors', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
     }
 
     /**
@@ -313,6 +320,33 @@ class ApiErrorMeta implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable errors cannot be null');
         }
         $this->container['errors'] = $errors;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return string|null
+     */
+    public function getReason()
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param string|null $reason Code of the reason of a conflict, for the operations that document their codes in their description
+     *
+     * @return self
+     */
+    public function setReason($reason)
+    {
+        if (is_null($reason)) {
+            throw new \InvalidArgumentException('non-nullable reason cannot be null');
+        }
+        $this->container['reason'] = $reason;
 
         return $this;
     }

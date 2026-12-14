@@ -91,7 +91,7 @@ class ObjectStorageS3Key implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static array $openAPINullables = [
         'object_storage_id' => false,
-        'sub_account_id' => false,
+        'sub_account_id' => true,
         'username' => true,
         'user_id' => true,
         'arn' => true,
@@ -320,8 +320,8 @@ class ObjectStorageS3Key implements ModelInterface, ArrayAccess, \JsonSerializab
         if ($this->container['object_storage_id'] === null) {
             $invalidProperties[] = "'object_storage_id' can't be null";
         }
-        if ($this->container['sub_account_id'] === null) {
-            $invalidProperties[] = "'sub_account_id' can't be null";
+        if ($this->container['sub_account_id'] === null && !$this->isNullableSetToNull('sub_account_id')) {
+            $invalidProperties[] = "'sub_account_id' is required";
         }
         if ($this->container['username'] === null && !$this->isNullableSetToNull('username')) {
             $invalidProperties[] = "'username' is required";
@@ -383,7 +383,7 @@ class ObjectStorageS3Key implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets sub_account_id
      *
-     * @return int
+     * @return int|null
      */
     public function getSubAccountId()
     {
@@ -393,14 +393,21 @@ class ObjectStorageS3Key implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets sub_account_id
      *
-     * @param int $sub_account_id Id of the sub-account of the object storage, the account at the storage that holds its buckets and IAM users (not the account id of the storage)
+     * @param int|null $sub_account_id Id at the storage of the sub-account of the object storage, the account that holds its buckets and IAM users, as shown in the control panel; null if the sub-account has not been created at the storage yet
      *
      * @return self
      */
     public function setSubAccountId($sub_account_id)
     {
         if (is_null($sub_account_id)) {
-            throw new \InvalidArgumentException('non-nullable sub_account_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'sub_account_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sub_account_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['sub_account_id'] = $sub_account_id;
 

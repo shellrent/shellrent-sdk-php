@@ -1011,12 +1011,12 @@ try {
 ## `listDomains()`
 
 ```php
-listDomains($domain_full_name, $domain_name, $tld_id, $tld_extension, $page, $per_page): \Shellrent\Sdk\Model\DomainPaginatedListResponse
+listDomains($domain_full_name, $domain_name, $tld_id, $tld_extension, $expire_date_from, $expire_date_to, $registry_expiry_from, $registry_expiry_to, $page, $per_page): \Shellrent\Sdk\Model\DomainPaginatedListResponse
 ```
 
 List domains
 
-Get a list of all Domains
+Get a list of all Domains, with the expiry of their service (`date_expiry`, the date by which they must be renewed) and their data at the registry. The filters on the two expiries answer questions like \"which domains expire in the next 30 days\"
 
 ### Example
 
@@ -1039,11 +1039,15 @@ $domain_full_name = 'domain_full_name_example'; // string | Search by punycode d
 $domain_name = 'domain_name_example'; // string | Search by punycode domain name (partial)
 $tld_id = 56; // int | Obtain all domains by ID of TLD
 $tld_extension = 'tld_extension_example'; // string | Obtain all domains by TLD extension (punycode)
+$expire_date_from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Only the domains whose service expires on or after this date (`date_expiry`, YYYY-MM-DD)
+$expire_date_to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Only the domains whose service expires on or before this date (`date_expiry`, YYYY-MM-DD). With `expire_date_from` set to today, the domains to renew by this date
+$registry_expiry_from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Only the domains expiring at the registry on or after this date (`domain_data.registry_expiry`, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while `registry_expiry` is in UTC: an expiry close to midnight can show the previous day
+$registry_expiry_to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Only the domains expiring at the registry on or before this date (`domain_data.registry_expiry`, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while `registry_expiry` is in UTC: an expiry close to midnight can show the previous day
 $page = 1; // int | Page number, starting from 1. A page beyond the last one returns an empty `data` list (with the requested `page` in `meta`).
 $per_page = 20; // int | Number of items per page. Values outside the allowed range are rejected with a validation error.
 
 try {
-    $result = $apiInstance->listDomains($domain_full_name, $domain_name, $tld_id, $tld_extension, $page, $per_page);
+    $result = $apiInstance->listDomains($domain_full_name, $domain_name, $tld_id, $tld_extension, $expire_date_from, $expire_date_to, $registry_expiry_from, $registry_expiry_to, $page, $per_page);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DomainsApi->listDomains: ', $e->getMessage(), PHP_EOL;
@@ -1058,6 +1062,10 @@ try {
 | **domain_name** | **string**| Search by punycode domain name (partial) | [optional] |
 | **tld_id** | **int**| Obtain all domains by ID of TLD | [optional] |
 | **tld_extension** | **string**| Obtain all domains by TLD extension (punycode) | [optional] |
+| **expire_date_from** | **\DateTime**| Only the domains whose service expires on or after this date (&#x60;date_expiry&#x60;, YYYY-MM-DD) | [optional] |
+| **expire_date_to** | **\DateTime**| Only the domains whose service expires on or before this date (&#x60;date_expiry&#x60;, YYYY-MM-DD). With &#x60;expire_date_from&#x60; set to today, the domains to renew by this date | [optional] |
+| **registry_expiry_from** | **\DateTime**| Only the domains expiring at the registry on or after this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day | [optional] |
+| **registry_expiry_to** | **\DateTime**| Only the domains expiring at the registry on or before this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day | [optional] |
 | **page** | **int**| Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). | [optional] [default to 1] |
 | **per_page** | **int**| Number of items per page. Values outside the allowed range are rejected with a validation error. | [optional] [default to 20] |
 
