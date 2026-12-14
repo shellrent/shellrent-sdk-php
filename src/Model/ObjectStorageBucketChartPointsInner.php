@@ -557,7 +557,7 @@ class ObjectStorageBucketChartPointsInner implements ModelInterface, ArrayAccess
     /**
      * Sets storage_wrote_bytes
      *
-     * @param int $storage_wrote_bytes storage_wrote_bytes
+     * @param int $storage_wrote_bytes Data written to the bucket on the day, in bytes
      *
      * @return self
      */
@@ -584,7 +584,7 @@ class ObjectStorageBucketChartPointsInner implements ModelInterface, ArrayAccess
     /**
      * Sets storage_read_bytes
      *
-     * @param int $storage_read_bytes storage_read_bytes
+     * @param int $storage_read_bytes Data read from the bucket on the day, in bytes
      *
      * @return self
      */
@@ -611,7 +611,7 @@ class ObjectStorageBucketChartPointsInner implements ModelInterface, ArrayAccess
     /**
      * Sets ingress_traffic_bytes
      *
-     * @param int $ingress_traffic_bytes ingress_traffic_bytes
+     * @param int $ingress_traffic_bytes Incoming traffic of the bucket on the day, in bytes
      *
      * @return self
      */
@@ -638,7 +638,7 @@ class ObjectStorageBucketChartPointsInner implements ModelInterface, ArrayAccess
     /**
      * Sets egress_traffic_bytes
      *
-     * @param int $egress_traffic_bytes egress_traffic_bytes
+     * @param int $egress_traffic_bytes Outgoing traffic of the bucket on the day, in bytes
      *
      * @return self
      */

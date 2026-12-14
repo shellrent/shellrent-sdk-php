@@ -981,7 +981,7 @@ class Service implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets is_quantifiable
      *
-     * @param bool|null $is_quantifiable Whether the service can be added to the cart more than once; the quantity of one purchase is set by `quantity_min` and `quantity_max`
+     * @param bool|null $is_quantifiable Whether the quantity of one purchase can be chosen, between `quantity_min` and `quantity_max`
      *
      * @return self
      */

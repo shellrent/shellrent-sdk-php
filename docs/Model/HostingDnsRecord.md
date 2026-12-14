@@ -4,7 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**dns_record_id** | **int** |  |
+**dns_record_id** | **int** | Id of the default record of the server; null for the DKIM record (&#x60;source&#x60; &#x60;dkim&#x60;), which is not a record of the servers |
+**group** | **string** | Group of the record: &#x60;web&#x60; for the website (records of the web and database servers), &#x60;mail&#x60; for the email (records of the mail, MX and SMTP servers, and the DKIM record) |
+**source** | **string** | Where the record comes from: &#x60;server&#x60; for a default record of the servers of the hosting, &#x60;dkim&#x60; for the TXT record of the active DKIM key of the hosting (&#x60;&lt;selector&gt;._domainkey&#x60;) |
 **type** | **string** | Type of the record, for example &#x60;A&#x60;, &#x60;CNAME&#x60;, &#x60;MX&#x60;, &#x60;TXT&#x60; or &#x60;SRV&#x60; |
 **host** | **string** | Name of the record relative to the domain: &#x60;@&#x60; for the domain itself, otherwise for example &#x60;www&#x60; or &#x60;mail&#x60; |
 **destination** | **string** | Value of the record: the IP address of &#x60;A&#x60; records, the target host of &#x60;CNAME&#x60;, &#x60;MX&#x60; and &#x60;SRV&#x60; records, the text of &#x60;TXT&#x60; records |

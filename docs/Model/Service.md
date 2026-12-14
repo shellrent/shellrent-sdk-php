@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **is_secondary** | **bool** | Whether the service is an additional service of a primary one |
 **is_presale** | **bool** | Whether the service can be bought as an additional service together with its primary service (presale) |
 **is_aftersale** | **bool** | Whether the service can be bought as an additional service after the activation of its primary service (aftersale) |
-**is_quantifiable** | **bool** | Whether the service can be added to the cart more than once; the quantity of one purchase is set by &#x60;quantity_min&#x60; and &#x60;quantity_max&#x60; |
+**is_quantifiable** | **bool** | Whether the quantity of one purchase can be chosen, between &#x60;quantity_min&#x60; and &#x60;quantity_max&#x60; |
 **quantity_min** | **int** | Minimum quantity of the service in one purchase |
 **quantity_max** | **int** | Maximum quantity of the service in one purchase; null when the quantity cannot be chosen |
 

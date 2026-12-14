@@ -59,8 +59,10 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'domain_id' => 'int',
+        'purchase_id' => 'int',
         'tld_id' => 'int',
         'domain_name' => '\Shellrent\Sdk\Model\DomainName',
+        'date_expiry' => '\DateTime',
         'dns_type' => '\Shellrent\Sdk\Model\DnsType',
         'dns_account' => 'string',
         'nameservers' => '\Shellrent\Sdk\Model\DomainNameserver[]',
@@ -80,8 +82,10 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'domain_id' => null,
+        'purchase_id' => null,
         'tld_id' => null,
         'domain_name' => null,
+        'date_expiry' => 'date',
         'dns_type' => null,
         'dns_account' => null,
         'nameservers' => null,
@@ -99,8 +103,10 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'domain_id' => false,
+        'purchase_id' => false,
         'tld_id' => false,
         'domain_name' => false,
+        'date_expiry' => true,
         'dns_type' => false,
         'dns_account' => true,
         'nameservers' => false,
@@ -198,8 +204,10 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'domain_id' => 'domain_id',
+        'purchase_id' => 'purchase_id',
         'tld_id' => 'tld_id',
         'domain_name' => 'domain_name',
+        'date_expiry' => 'date_expiry',
         'dns_type' => 'dns_type',
         'dns_account' => 'dns_account',
         'nameservers' => 'nameservers',
@@ -217,8 +225,10 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'domain_id' => 'setDomainId',
+        'purchase_id' => 'setPurchaseId',
         'tld_id' => 'setTldId',
         'domain_name' => 'setDomainName',
+        'date_expiry' => 'setDateExpiry',
         'dns_type' => 'setDnsType',
         'dns_account' => 'setDnsAccount',
         'nameservers' => 'setNameservers',
@@ -236,8 +246,10 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'domain_id' => 'getDomainId',
+        'purchase_id' => 'getPurchaseId',
         'tld_id' => 'getTldId',
         'domain_name' => 'getDomainName',
+        'date_expiry' => 'getDateExpiry',
         'dns_type' => 'getDnsType',
         'dns_account' => 'getDnsAccount',
         'nameservers' => 'getNameservers',
@@ -306,8 +318,10 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('domain_id', $data ?? [], null);
+        $this->setIfExists('purchase_id', $data ?? [], null);
         $this->setIfExists('tld_id', $data ?? [], null);
         $this->setIfExists('domain_name', $data ?? [], null);
+        $this->setIfExists('date_expiry', $data ?? [], null);
         $this->setIfExists('dns_type', $data ?? [], null);
         $this->setIfExists('dns_account', $data ?? [], null);
         $this->setIfExists('nameservers', $data ?? [], null);
@@ -348,11 +362,17 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['domain_id'] === null) {
             $invalidProperties[] = "'domain_id' can't be null";
         }
+        if ($this->container['purchase_id'] === null) {
+            $invalidProperties[] = "'purchase_id' can't be null";
+        }
         if ($this->container['tld_id'] === null) {
             $invalidProperties[] = "'tld_id' can't be null";
         }
         if ($this->container['domain_name'] === null) {
             $invalidProperties[] = "'domain_name' can't be null";
+        }
+        if ($this->container['date_expiry'] === null && !$this->isNullableSetToNull('date_expiry')) {
+            $invalidProperties[] = "'date_expiry' is required";
         }
         if ($this->container['dns_type'] === null) {
             $invalidProperties[] = "'dns_type' can't be null";
@@ -421,6 +441,33 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets purchase_id
+     *
+     * @return int
+     */
+    public function getPurchaseId()
+    {
+        return $this->container['purchase_id'];
+    }
+
+    /**
+     * Sets purchase_id
+     *
+     * @param int $purchase_id Id of the purchase of the domain, with its renewal, automatic renewal and prices (`GET /api/v3/purchases/{purchase_id}`)
+     *
+     * @return self
+     */
+    public function setPurchaseId($purchase_id)
+    {
+        if (is_null($purchase_id)) {
+            throw new \InvalidArgumentException('non-nullable purchase_id cannot be null');
+        }
+        $this->container['purchase_id'] = $purchase_id;
+
+        return $this;
+    }
+
+    /**
      * Gets tld_id
      *
      * @return int
@@ -470,6 +517,40 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable domain_name cannot be null');
         }
         $this->container['domain_name'] = $domain_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets date_expiry
+     *
+     * @return \DateTime|null
+     */
+    public function getDateExpiry()
+    {
+        return $this->container['date_expiry'];
+    }
+
+    /**
+     * Sets date_expiry
+     *
+     * @param \DateTime|null $date_expiry Expiry of the domain service: the date by which the domain must be renewed (`date_expiry` of the purchase). It can differ from `domain_data.registry_expiry`, the expiry at the registry, because of rules of the registries: some renew the domain automatically and update their expiry independently of the service, others require the renewal before the expiry. Null until the purchase is activated, for example while the domain is being registered
+     *
+     * @return self
+     */
+    public function setDateExpiry($date_expiry)
+    {
+        if (is_null($date_expiry)) {
+            array_push($this->openAPINullablesSetToNull, 'date_expiry');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('date_expiry', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['date_expiry'] = $date_expiry;
 
         return $this;
     }
@@ -575,7 +656,7 @@ class Domain implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets domain_data
      *
-     * @param \Shellrent\Sdk\Model\DomainData|null $domain_data Data of the domain at the registry; null when there are none
+     * @param \Shellrent\Sdk\Model\DomainData|null $domain_data Data of the domain at the registry; null when there are none, for example while the domain is being registered, or some days after the registrar no longer has the domain (for example after an outgoing transfer)
      *
      * @return self
      */

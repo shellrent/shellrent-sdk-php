@@ -619,7 +619,7 @@ class InvoiceRow implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets unit_description
      *
-     * @param string|null $unit_description Unit of `unit_quantity`: `h` (hours) or `m` (minutes); null when the row is not priced by unit
+     * @param string|null $unit_description Unit of `unit_quantity`: `h` (hours), `m` (minutes), `seat` (seats, for Microsoft 365) or `TB` (terabytes, for Object Storage); null when the row is not priced by unit
      *
      * @return self
      */
@@ -687,7 +687,7 @@ class InvoiceRow implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets unit_amount
      *
-     * @param \Shellrent\Sdk\Model\Amount $unit_amount Price of one unit; its `amount` is null when the row is not priced by unit
+     * @param \Shellrent\Sdk\Model\Amount $unit_amount Price of one unit, with up to 8 decimals (row amount / quantity); its `amount` is null when the row is not priced by unit
      *
      * @return self
      */

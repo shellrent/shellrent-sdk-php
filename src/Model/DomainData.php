@@ -572,7 +572,7 @@ class DomainData implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets registry_expiry
      *
-     * @param \DateTime|null $registry_expiry Expiry of the domain at the registry
+     * @param \DateTime|null $registry_expiry Expiry of the domain at the registry; null when the registry does not report it. It is not the date by which the domain must be renewed: that is `date_expiry` of the domain, the expiry of the service, which can differ from this one
      *
      * @return self
      */

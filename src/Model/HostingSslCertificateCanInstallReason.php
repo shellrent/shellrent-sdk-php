@@ -55,6 +55,8 @@ class HostingSslCertificateCanInstallReason
 
     public const OPERATION_RUNNING = 'OPERATION_RUNNING';
 
+    public const NOT_SUPPORTED = 'NOT_SUPPORTED';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -67,7 +69,8 @@ class HostingSslCertificateCanInstallReason
             self::LIMIT_REACHED,
             self::HOSTING_NOT_ACTIVE,
             self::MAIL_NOT_SUPPORTED,
-            self::OPERATION_RUNNING
+            self::OPERATION_RUNNING,
+            self::NOT_SUPPORTED
         ];
     }
 }

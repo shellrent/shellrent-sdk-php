@@ -35,7 +35,7 @@ use \Shellrent\Sdk\ObjectSerializer;
  * HostingDnsRecord Class Doc Comment
  *
  * @category Class
- * @description Default DNS record of the hosting, from its web server or its mail server
+ * @description DNS record that the hosting expects: a default record of its web or mail servers, or the expected DKIM record
  * @package  Shellrent\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -59,6 +59,8 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'dns_record_id' => 'int',
+        'group' => 'string',
+        'source' => 'string',
         'type' => 'string',
         'host' => 'string',
         'destination' => 'string',
@@ -84,6 +86,8 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'dns_record_id' => null,
+        'group' => null,
+        'source' => null,
         'type' => null,
         'host' => null,
         'destination' => null,
@@ -106,7 +110,9 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'dns_record_id' => false,
+        'dns_record_id' => true,
+        'group' => false,
+        'source' => false,
         'type' => false,
         'host' => false,
         'destination' => false,
@@ -210,6 +216,8 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'dns_record_id' => 'dns_record_id',
+        'group' => 'group',
+        'source' => 'source',
         'type' => 'type',
         'host' => 'host',
         'destination' => 'destination',
@@ -233,6 +241,8 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'dns_record_id' => 'setDnsRecordId',
+        'group' => 'setGroup',
+        'source' => 'setSource',
         'type' => 'setType',
         'host' => 'setHost',
         'destination' => 'setDestination',
@@ -256,6 +266,8 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'dns_record_id' => 'getDnsRecordId',
+        'group' => 'getGroup',
+        'source' => 'getSource',
         'type' => 'getType',
         'host' => 'getHost',
         'destination' => 'getDestination',
@@ -313,6 +325,36 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const GROUP_WEB = 'web';
+    public const GROUP_MAIL = 'mail';
+    public const SOURCE_SERVER = 'server';
+    public const SOURCE_DKIM = 'dkim';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getGroupAllowableValues()
+    {
+        return [
+            self::GROUP_WEB,
+            self::GROUP_MAIL,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSourceAllowableValues()
+    {
+        return [
+            self::SOURCE_SERVER,
+            self::SOURCE_DKIM,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -330,6 +372,8 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('dns_record_id', $data ?? [], null);
+        $this->setIfExists('group', $data ?? [], null);
+        $this->setIfExists('source', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('host', $data ?? [], null);
         $this->setIfExists('destination', $data ?? [], null);
@@ -373,9 +417,33 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['dns_record_id'] === null) {
-            $invalidProperties[] = "'dns_record_id' can't be null";
+        if ($this->container['dns_record_id'] === null && !$this->isNullableSetToNull('dns_record_id')) {
+            $invalidProperties[] = "'dns_record_id' is required";
         }
+        if ($this->container['group'] === null) {
+            $invalidProperties[] = "'group' can't be null";
+        }
+        $allowedValues = $this->getGroupAllowableValues();
+        if (!is_null($this->container['group']) && !in_array($this->container['group'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'group', must be one of '%s'",
+                $this->container['group'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['source'] === null) {
+            $invalidProperties[] = "'source' can't be null";
+        }
+        $allowedValues = $this->getSourceAllowableValues();
+        if (!is_null($this->container['source']) && !in_array($this->container['source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'source', must be one of '%s'",
+                $this->container['source'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['type'] === null) {
             $invalidProperties[] = "'type' can't be null";
         }
@@ -436,7 +504,7 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets dns_record_id
      *
-     * @return int
+     * @return int|null
      */
     public function getDnsRecordId()
     {
@@ -446,16 +514,97 @@ class HostingDnsRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets dns_record_id
      *
-     * @param int $dns_record_id dns_record_id
+     * @param int|null $dns_record_id Id of the default record of the server; null for the DKIM record (`source` `dkim`), which is not a record of the servers
      *
      * @return self
      */
     public function setDnsRecordId($dns_record_id)
     {
         if (is_null($dns_record_id)) {
-            throw new \InvalidArgumentException('non-nullable dns_record_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'dns_record_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('dns_record_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['dns_record_id'] = $dns_record_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets group
+     *
+     * @return string
+     */
+    public function getGroup()
+    {
+        return $this->container['group'];
+    }
+
+    /**
+     * Sets group
+     *
+     * @param string $group Group of the record: `web` for the website (records of the web and database servers), `mail` for the email (records of the mail, MX and SMTP servers, and the DKIM record)
+     *
+     * @return self
+     */
+    public function setGroup($group)
+    {
+        if (is_null($group)) {
+            throw new \InvalidArgumentException('non-nullable group cannot be null');
+        }
+        $allowedValues = $this->getGroupAllowableValues();
+        if (!in_array($group, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'group', must be one of '%s'",
+                    $group,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['group'] = $group;
+
+        return $this;
+    }
+
+    /**
+     * Gets source
+     *
+     * @return string
+     */
+    public function getSource()
+    {
+        return $this->container['source'];
+    }
+
+    /**
+     * Sets source
+     *
+     * @param string $source Where the record comes from: `server` for a default record of the servers of the hosting, `dkim` for the TXT record of the active DKIM key of the hosting (`<selector>._domainkey`)
+     *
+     * @return self
+     */
+    public function setSource($source)
+    {
+        if (is_null($source)) {
+            throw new \InvalidArgumentException('non-nullable source cannot be null');
+        }
+        $allowedValues = $this->getSourceAllowableValues();
+        if (!in_array($source, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'source', must be one of '%s'",
+                    $source,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['source'] = $source;
 
         return $this;
     }

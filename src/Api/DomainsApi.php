@@ -5984,6 +5984,10 @@ class DomainsApi
      * @param  string|null $domain_name Search by punycode domain name (partial) (optional)
      * @param  int|null $tld_id Obtain all domains by ID of TLD (optional)
      * @param  string|null $tld_extension Obtain all domains by TLD extension (punycode) (optional)
+     * @param  \DateTime|null $expire_date_from Only the domains whose service expires on or after this date (&#x60;date_expiry&#x60;, YYYY-MM-DD) (optional)
+     * @param  \DateTime|null $expire_date_to Only the domains whose service expires on or before this date (&#x60;date_expiry&#x60;, YYYY-MM-DD). With &#x60;expire_date_from&#x60; set to today, the domains to renew by this date (optional)
+     * @param  \DateTime|null $registry_expiry_from Only the domains expiring at the registry on or after this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
+     * @param  \DateTime|null $registry_expiry_to Only the domains expiring at the registry on or before this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDomains'] to see the possible values for this operation
@@ -5992,9 +5996,9 @@ class DomainsApi
      * @throws \InvalidArgumentException
      * @return \Shellrent\Sdk\Model\DomainPaginatedListResponse|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError
      */
-    public function listDomains($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
+    public function listDomains($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $expire_date_from = null, $expire_date_to = null, $registry_expiry_from = null, $registry_expiry_to = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
     {
-        list($response) = $this->listDomainsWithHttpInfo($domain_full_name, $domain_name, $tld_id, $tld_extension, $page, $per_page, $contentType);
+        list($response) = $this->listDomainsWithHttpInfo($domain_full_name, $domain_name, $tld_id, $tld_extension, $expire_date_from, $expire_date_to, $registry_expiry_from, $registry_expiry_to, $page, $per_page, $contentType);
         return $response;
     }
 
@@ -6007,6 +6011,10 @@ class DomainsApi
      * @param  string|null $domain_name Search by punycode domain name (partial) (optional)
      * @param  int|null $tld_id Obtain all domains by ID of TLD (optional)
      * @param  string|null $tld_extension Obtain all domains by TLD extension (punycode) (optional)
+     * @param  \DateTime|null $expire_date_from Only the domains whose service expires on or after this date (&#x60;date_expiry&#x60;, YYYY-MM-DD) (optional)
+     * @param  \DateTime|null $expire_date_to Only the domains whose service expires on or before this date (&#x60;date_expiry&#x60;, YYYY-MM-DD). With &#x60;expire_date_from&#x60; set to today, the domains to renew by this date (optional)
+     * @param  \DateTime|null $registry_expiry_from Only the domains expiring at the registry on or after this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
+     * @param  \DateTime|null $registry_expiry_to Only the domains expiring at the registry on or before this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDomains'] to see the possible values for this operation
@@ -6015,9 +6023,9 @@ class DomainsApi
      * @throws \InvalidArgumentException
      * @return array of \Shellrent\Sdk\Model\DomainPaginatedListResponse|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError|\Shellrent\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listDomainsWithHttpInfo($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
+    public function listDomainsWithHttpInfo($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $expire_date_from = null, $expire_date_to = null, $registry_expiry_from = null, $registry_expiry_to = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
     {
-        $request = $this->listDomainsRequest($domain_full_name, $domain_name, $tld_id, $tld_extension, $page, $per_page, $contentType);
+        $request = $this->listDomainsRequest($domain_full_name, $domain_name, $tld_id, $tld_extension, $expire_date_from, $expire_date_to, $registry_expiry_from, $registry_expiry_to, $page, $per_page, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6181,6 +6189,10 @@ class DomainsApi
      * @param  string|null $domain_name Search by punycode domain name (partial) (optional)
      * @param  int|null $tld_id Obtain all domains by ID of TLD (optional)
      * @param  string|null $tld_extension Obtain all domains by TLD extension (punycode) (optional)
+     * @param  \DateTime|null $expire_date_from Only the domains whose service expires on or after this date (&#x60;date_expiry&#x60;, YYYY-MM-DD) (optional)
+     * @param  \DateTime|null $expire_date_to Only the domains whose service expires on or before this date (&#x60;date_expiry&#x60;, YYYY-MM-DD). With &#x60;expire_date_from&#x60; set to today, the domains to renew by this date (optional)
+     * @param  \DateTime|null $registry_expiry_from Only the domains expiring at the registry on or after this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
+     * @param  \DateTime|null $registry_expiry_to Only the domains expiring at the registry on or before this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDomains'] to see the possible values for this operation
@@ -6188,9 +6200,9 @@ class DomainsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDomainsAsync($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
+    public function listDomainsAsync($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $expire_date_from = null, $expire_date_to = null, $registry_expiry_from = null, $registry_expiry_to = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
     {
-        return $this->listDomainsAsyncWithHttpInfo($domain_full_name, $domain_name, $tld_id, $tld_extension, $page, $per_page, $contentType)
+        return $this->listDomainsAsyncWithHttpInfo($domain_full_name, $domain_name, $tld_id, $tld_extension, $expire_date_from, $expire_date_to, $registry_expiry_from, $registry_expiry_to, $page, $per_page, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6207,6 +6219,10 @@ class DomainsApi
      * @param  string|null $domain_name Search by punycode domain name (partial) (optional)
      * @param  int|null $tld_id Obtain all domains by ID of TLD (optional)
      * @param  string|null $tld_extension Obtain all domains by TLD extension (punycode) (optional)
+     * @param  \DateTime|null $expire_date_from Only the domains whose service expires on or after this date (&#x60;date_expiry&#x60;, YYYY-MM-DD) (optional)
+     * @param  \DateTime|null $expire_date_to Only the domains whose service expires on or before this date (&#x60;date_expiry&#x60;, YYYY-MM-DD). With &#x60;expire_date_from&#x60; set to today, the domains to renew by this date (optional)
+     * @param  \DateTime|null $registry_expiry_from Only the domains expiring at the registry on or after this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
+     * @param  \DateTime|null $registry_expiry_to Only the domains expiring at the registry on or before this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDomains'] to see the possible values for this operation
@@ -6214,10 +6230,10 @@ class DomainsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDomainsAsyncWithHttpInfo($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
+    public function listDomainsAsyncWithHttpInfo($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $expire_date_from = null, $expire_date_to = null, $registry_expiry_from = null, $registry_expiry_to = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
     {
         $returnType = '\Shellrent\Sdk\Model\DomainPaginatedListResponse';
-        $request = $this->listDomainsRequest($domain_full_name, $domain_name, $tld_id, $tld_extension, $page, $per_page, $contentType);
+        $request = $this->listDomainsRequest($domain_full_name, $domain_name, $tld_id, $tld_extension, $expire_date_from, $expire_date_to, $registry_expiry_from, $registry_expiry_to, $page, $per_page, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6262,6 +6278,10 @@ class DomainsApi
      * @param  string|null $domain_name Search by punycode domain name (partial) (optional)
      * @param  int|null $tld_id Obtain all domains by ID of TLD (optional)
      * @param  string|null $tld_extension Obtain all domains by TLD extension (punycode) (optional)
+     * @param  \DateTime|null $expire_date_from Only the domains whose service expires on or after this date (&#x60;date_expiry&#x60;, YYYY-MM-DD) (optional)
+     * @param  \DateTime|null $expire_date_to Only the domains whose service expires on or before this date (&#x60;date_expiry&#x60;, YYYY-MM-DD). With &#x60;expire_date_from&#x60; set to today, the domains to renew by this date (optional)
+     * @param  \DateTime|null $registry_expiry_from Only the domains expiring at the registry on or after this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
+     * @param  \DateTime|null $registry_expiry_to Only the domains expiring at the registry on or before this date (&#x60;domain_data.registry_expiry&#x60;, YYYY-MM-DD). Domains without data at the registry are left out. The date is a day in the time zone of the manager (Europe/Rome), while &#x60;registry_expiry&#x60; is in UTC: an expiry close to midnight can show the previous day (optional)
      * @param  int|null $page Page number, starting from 1. A page beyond the last one returns an empty &#x60;data&#x60; list (with the requested &#x60;page&#x60; in &#x60;meta&#x60;). (optional, default to 1)
      * @param  int|null $per_page Number of items per page. Values outside the allowed range are rejected with a validation error. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDomains'] to see the possible values for this operation
@@ -6269,8 +6289,12 @@ class DomainsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listDomainsRequest($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
+    public function listDomainsRequest($domain_full_name = null, $domain_name = null, $tld_id = null, $tld_extension = null, $expire_date_from = null, $expire_date_to = null, $registry_expiry_from = null, $registry_expiry_to = null, $page = 1, $per_page = 20, string $contentType = self::contentTypes['listDomains'][0])
     {
+
+
+
+
 
 
 
@@ -6329,6 +6353,42 @@ class DomainsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tld_extension,
             'tld_extension', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $expire_date_from,
+            'expire_date_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $expire_date_to,
+            'expire_date_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $registry_expiry_from,
+            'registry_expiry_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $registry_expiry_to,
+            'registry_expiry_to', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

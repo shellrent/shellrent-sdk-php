@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **object_storage_id** | **int** | Id of the object storage (&#x60;GET /api/v3/object-storages/{object_storage_id}&#x60;) |
-**sub_account_id** | **int** | Id of the sub-account of the object storage, the account at the storage that holds its buckets and IAM users (not the account id of the storage) |
+**sub_account_id** | **int** | Id at the storage of the sub-account of the object storage, the account that holds its buckets and IAM users, as shown in the control panel; null if the sub-account has not been created at the storage yet |
 **username** | **string** | Name of the sub-account at the storage |
 **user_id** | **string** | Id of the root user of the sub-account in the IAM service of the storage |
 **arn** | **string** | ARN (Amazon Resource Name) of the root user of the sub-account, used in the policies (&#x60;arn:aws:iam::&lt;account&gt;:root&#x60;) |
